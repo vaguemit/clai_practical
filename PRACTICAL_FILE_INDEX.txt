@@ -1,0 +1,22 @@
+﻿Generated practical files (dataset path intentionally blank):
+
+Set 3 Practical 1: SET3_P01_Data_Exploration_Breast_Cancer.py
+Set 3 Practical 2: SET3_P02_Preprocessing_Credit_Card_Fraud.py
+Set 3 Practical 3: SET3_P03_Linear_Regression_Demand_Forecasting.py
+Set 3 Practical 4: SET3_P04_KNN_Decision_Tree_Employee_Salary.py
+Set 3 Practical 5: SET3_P05_KMeans_Diabetes_Risk.py
+Set 3 Practical 6: SET3_P06_Hierarchical_Clustering_Telco_Churn.py
+Set 3 Practical 7: SET3_P07_MLP_Classification_Credit_Risk.py
+Set 3 Practical 8: SET3_P08_Optimization_Regularization_Spam.py
+Set 3 Practical 9: SET3_P09_Hyperparameter_Tuning_Student_Performance.py
+Set 3 Practical 10: SET3_P10_Ensemble_Methods_Stroke_Risk.py
+Set 4 Practical 1: SET4_P01_Data_Exploration_Telco_Churn.py
+Set 4 Practical 2: SET4_P02_Preprocessing_Spam_Email.py
+Set 4 Practical 3: SET4_P03_Linear_Regression_Stroke_Risk.py
+Set 4 Practical 4: SET4_P04_KNN_Decision_Tree_Employee_Salary.py
+Set 4 Practical 5: SET4_P05_KMeans_Credit_Risk.py
+Set 4 Practical 6: SET4_P06_Hierarchical_Clustering_Breast_Cancer.py
+Set 4 Practical 7: SET4_P07_MLP_Classification_Diabetes_Risk.py
+Set 4 Practical 8: SET4_P08_Optimization_Regularization_Student_Performance.py
+Set 4 Practical 9: SET4_P09_Hyperparameter_Tuning_Demand_Forecasting.py
+Set 4 Practical 10: SET4_P10_Ensemble_Methods_Credit_Card_Fraud.py
