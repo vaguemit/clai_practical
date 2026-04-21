@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 3 - Practical 6
 CO3
 Dataset: Telco Customer Churn Dataset
@@ -21,7 +21,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Telco Customer Churn Dataset/Telco-Customer-Churn.csv"
 OUTPUT_PATH = "set3_p06_hierarchical_clusters.csv"
 PLOT_PATH = "set3_p06_dendrogram.png"
 

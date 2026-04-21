@@ -27,9 +27,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Credit Card Fraud Detection for Machine Learning/credit_card_frauds.csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 4 Practical 10: Ensemble Methods for Credit Card Fraud"

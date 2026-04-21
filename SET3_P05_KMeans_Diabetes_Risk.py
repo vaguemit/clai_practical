@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 3 - Practical 5
 CO3
 Dataset: Diabetes Risk Prediction Dataset
@@ -19,7 +19,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Diabetes_Risk_Prediction_Dataset/diabetes_data_upload.csv"
 OUTPUT_PATH = "set3_p05_kmeans_clusters.csv"
 
 

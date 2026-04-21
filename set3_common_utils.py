@@ -8,17 +8,102 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-def resolve_dataset_path(dataset_path: str, base_file: str) -> Path:
-    """Resolve dataset path relative to the calling script location."""
-    if not dataset_path:
-        raise ValueError("Please provide a dataset path in DATASET_PATH or via --dataset.")
+DEFAULT_DATASET_ROOT = Path(r"C:\Users\Mit\Downloads\Datasets\Datasets")
+SUPPORTED_DATASET_EXTENSIONS = {".csv", ".xlsx", ".xls", ".json"}
 
-    path = Path(dataset_path).expanduser()
-    if not path.is_absolute():
-        path = Path(base_file).resolve().parent / path
+# Map practical filename tokens to dataset folder names in DEFAULT_DATASET_ROOT.
+SCRIPT_TOKEN_TO_DATASET_DIR = {
+    "Breast_Cancer": "Breast Cancer Diagnosis Dataset",
+    "Credit_Card_Fraud": "Credit Card Fraud Detection for Machine Learning",
+    "Demand_Forecasting": "Demand forecasting dataset",
+    "Employee_Salary": "Employee Salary Prediction Dataset",
+    "Diabetes_Risk": "Diabetes_Risk_Prediction_Dataset",
+    "Telco_Churn": "Telco Customer Churn Dataset",
+    "Credit_Risk": "Credit Risk & Loan Default Analysis Dataset",
+    "Spam": "Spam Email Detection Dataset",
+    "Student_Performance": "Student Academic Performance",
+    "Stroke_Risk": "Stroke Risk Dataset",
+}
+
+
+def _extension_priority(path: Path) -> int:
+    order = [".csv", ".xlsx", ".xls", ".json"]
+    try:
+        return order.index(path.suffix.lower())
+    except ValueError:
+        return len(order)
+
+
+def _collect_dataset_files(search_dir: Path) -> list:
+    files = [
+        path
+        for path in search_dir.rglob("*")
+        if path.is_file() and path.suffix.lower() in SUPPORTED_DATASET_EXTENSIONS
+    ]
+    files.sort(key=lambda path: (_extension_priority(path), path.name.lower()))
+    return files
+
+
+def _infer_dataset_dir_from_script(base_file: str) -> Optional[str]:
+    script_stem = Path(base_file).stem
+    for token, dataset_dir in SCRIPT_TOKEN_TO_DATASET_DIR.items():
+        if token in script_stem:
+            return dataset_dir
+    return None
+
+
+def _select_dataset_file(dataset_root: Path, base_file: str) -> Path:
+    dataset_dir_name = _infer_dataset_dir_from_script(base_file)
+    if dataset_dir_name:
+        dataset_dir = dataset_root / dataset_dir_name
+        if dataset_dir.exists() and dataset_dir.is_dir():
+            candidates = _collect_dataset_files(dataset_dir)
+            if candidates:
+                return candidates[0]
+
+    all_files = _collect_dataset_files(dataset_root)
+    if not all_files:
+        raise FileNotFoundError(
+            f"No dataset files found in: {dataset_root}"
+        )
+
+    # Fallback: score path matches against script words.
+    script_words = {
+        word
+        for word in Path(base_file).stem.lower().replace("_", " ").split()
+        if len(word) > 2
+    }
+    scored_files = []
+    for path in all_files:
+        haystack = str(path).lower().replace("_", " ")
+        score = sum(1 for word in script_words if word in haystack)
+        scored_files.append((score, path))
+
+    scored_files.sort(key=lambda item: (-item[0], _extension_priority(item[1]), item[1].name.lower()))
+    best_score, best_path = scored_files[0]
+    if best_score <= 0:
+        raise ValueError(
+            "Could not auto-detect dataset file from directory. "
+            "Please pass --dataset with the exact file path."
+        )
+
+    return best_path
+
+
+def resolve_dataset_path(dataset_path: str, base_file: str) -> Path:
+    """Resolve a dataset file path from an explicit path or dataset directory."""
+    if dataset_path:
+        path = Path(dataset_path).expanduser()
+        if not path.is_absolute():
+            path = Path(base_file).resolve().parent / path
+    else:
+        path = DEFAULT_DATASET_ROOT
 
     if not path.exists():
-        raise FileNotFoundError(f"Dataset not found: {path}")
+        raise FileNotFoundError(f"Dataset path not found: {path}")
+
+    if path.is_dir():
+        return _select_dataset_file(path, base_file)
 
     return path
 

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 4 - Practical 5
 CO3
 Dataset: Credit Risk and Loan Default Analysis Dataset
@@ -19,7 +19,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Credit Risk & Loan Default Analysis Dataset/loan_risk_prediction_dataset.csv"
 OUTPUT_PATH = "set4_p05_kmeans_clusters.csv"
 
 

@@ -18,7 +18,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Credit Card Fraud Detection for Machine Learning/credit_card_frauds.csv"
 OUTPUT_PATH = "set3_p02_preprocessed.csv"
 
 

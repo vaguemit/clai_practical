@@ -21,9 +21,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Demand forecasting dataset/demand_forecasting.csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 3 Practical 3: Linear Regression for Demand Forecasting"

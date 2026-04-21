@@ -22,9 +22,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Student Academic Performance/student_exam_performance_dataset (1).csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 4 Practical 8: Optimization and Regularization"

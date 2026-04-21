@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 4 - Practical 6
 CO3
 Dataset: Breast Cancer Diagnosis Dataset
@@ -21,7 +21,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Breast Cancer Diagnosis Dataset/Breast_cancer_Reseach (1).csv"
 OUTPUT_PATH = "set4_p06_hierarchical_clusters.csv"
 PLOT_PATH = "set4_p06_dendrogram.png"
 

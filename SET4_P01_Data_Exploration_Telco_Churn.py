@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 4 - Practical 1
 CO1
 Dataset: Telco Customer Churn Dataset
@@ -11,9 +11,7 @@ import pandas as pd
 
 from set3_common_utils import read_dataset, resolve_dataset_path
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Telco Customer Churn Dataset/Telco-Customer-Churn.csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 4 Practical 1: Data Exploration and Profiling"

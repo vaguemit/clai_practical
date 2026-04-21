@@ -1,4 +1,4 @@
-﻿"""
+"""
 Set 3 - Practical 1
 CO1
 Dataset: Breast Cancer Diagnosis Dataset
@@ -11,9 +11,7 @@ import pandas as pd
 
 from set3_common_utils import read_dataset, resolve_dataset_path
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Breast Cancer Diagnosis Dataset/Breast_cancer_Reseach (1).csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 3 Practical 1: Data Exploration and Profiling"

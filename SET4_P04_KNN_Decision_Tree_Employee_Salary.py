@@ -23,9 +23,7 @@ from set3_common_utils import (
     resolve_dataset_path,
 )
 
-DATASET_PATH = ""
-
-
+DATASET_PATH = "C:/Users/Mit/Downloads/Datasets/Datasets/Employee Salary Prediction Dataset/job_salary_prediction_dataset.csv"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Set 4 Practical 4: k-NN and Decision Tree classification"
