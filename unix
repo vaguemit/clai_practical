@@ -1,0 +1,231 @@
+
+
+
+✅ 1. Practice Basic UNIX Commands
+
+man ls
+echo "Hello World"
+passwd
+uname -a
+who
+date
+cal
+tty
+pwd
+cd ..
+mkdir testdir
+rmdir testdir
+ls
+cp file1 file2
+mv file1 file2
+rm file1
+cat file.txt
+touch newfile
+clear
+more file.txt
+wc file.txt
+cmp file1 file2
+diff file1 file2
+comm file1 file2
+head file.txt
+tail file.txt
+cut -d " " -f1 file.txt
+paste file1 file2
+sort file.txt
+tr a-z A-Z < file.txt
+uniq file.txt
+
+
+---
+
+✅ 2. Internal & External Commands + User Creation
+
+# Check command type
+type cd
+type ls
+
+# Create new user (requires root)
+sudo useradd user1
+sudo passwd user1
+
+# Switch user
+su user1
+
+
+---
+
+✅ 3. File Creation & File Type Identification
+
+#!/bin/bash
+
+touch file1.txt file2.c file3.sh
+
+echo "Listing files:"
+ls -l
+
+echo "File types:"
+file file1.txt
+file file2.c
+file file3.sh
+
+
+---
+
+✅ 4. Directory Hierarchy & Paths
+
+#!/bin/bash
+
+mkdir -p parent/child/grandchild
+
+echo "Absolute path navigation:"
+cd $(pwd)/parent/child
+pwd
+
+echo "Relative path navigation:"
+cd ../..
+pwd
+
+echo "Directory structure:"
+ls -R parent
+
+
+---
+
+✅ 5. grep + Loops (for, while, until)
+
+#!/bin/bash
+
+echo "Enter filename:"
+read file
+
+grep "test" $file
+
+echo "For Loop:"
+for i in 1 2 3
+do
+    echo $i
+done
+
+echo "While Loop:"
+count=1
+while [ $count -le 3 ]
+do
+    echo $count
+    count=$((count + 1))
+done
+
+echo "Until Loop:"
+count=1
+until [ $count -gt 3 ]
+do
+    echo $count
+    count=$((count + 1))
+done
+
+
+---
+
+✅ 6. Addition of Two Numbers
+
+#!/bin/bash
+
+echo "Enter two numbers:"
+read a b
+
+sum=$((a + b))
+
+echo "Sum = $sum"
+
+
+---
+
+✅ 7. Multiplication (User Input)
+
+#!/bin/bash
+
+echo "Enter two numbers:"
+read a b
+
+mul=$((a * b))
+
+echo "Multiplication = $mul"
+
+
+---
+
+✅ 8. Fahrenheit to Centigrade
+
+#!/bin/bash
+
+echo "Enter temperature in Fahrenheit:"
+read f
+
+c=$(echo "scale=2; 5*($f-32)/9" | bc)
+
+echo "Temperature in Centigrade = $c"
+
+
+---
+
+✅ 9. Create Child Processes using &
+
+#!/bin/bash
+
+echo "Starting processes..."
+
+sleep 2 &
+sleep 3 &
+sleep 1 &
+
+wait
+
+echo "All processes completed"
+
+
+---
+
+✅ 10 (1). Terminate Processes
+
+#!/bin/bash
+
+sleep 100 &
+pid=$!
+
+echo "Process started with PID: $pid"
+
+sleep 2
+
+kill $pid        # normal kill
+# kill -9 $pid   # force kill
+# kill -15 $pid  # graceful kill
+
+echo "Process terminated"
+
+
+---
+
+✅ 10 (2). Handle Interrupts (SIGINT, SIGTERM)
+
+#!/bin/bash
+
+trap "echo 'SIGINT received'; exit" SIGINT
+trap "echo 'SIGTERM received'; exit" SIGTERM
+
+echo "Running... Press Ctrl+C to stop"
+
+while true
+do
+    sleep 1
+done
+
+
+---
+
+⚡ How to Run (Important)
+
+chmod +x script.sh
+./script.sh
+
+
+---
+
